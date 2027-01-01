@@ -38,7 +38,7 @@ modules:
         - pipewire-alsa
         - wireplumber
         - xdg-desktop-portal
-        - xdg-desktop-portal-wlr
+        - xdg-desktop-portal-umbriel
         - xdg-desktop-portal-gtk
         - xdg-utils
         - polkit
@@ -69,6 +69,27 @@ modules:
         - micro
         - starship
         - lsd
+        # Everyday CLI utilities
+        - fastfetch
+        - btop
+        - git
+        - curl
+        - wget
+        - jq
+        - openssh-clients
+        - rsync
+        - ripgrep
+        - zoxide
+
+        # Hardware monitoring and troubleshooting
+        - smartmontools
+        - lm_sensors
+        - pciutils
+        - usbutils
+
+        # Linux documentation
+        - man-db
+        - man-pages
 
         # Native desktop apps
         - firefox
