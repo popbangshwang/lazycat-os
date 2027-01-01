@@ -3,11 +3,11 @@
 # image will be published to ghcr.io/<user>/<name>
 name: lazycat-os
 # description will be included in the image's metadata
-description: This is my personal OS image.
+description: Personal umbriel/noctalia image based on Fedora
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: latest # You can pin to a specific version of Fedora as well
+base-image: ghcr.io/blue-build/base-images/fedora-base
+image-version: latest # You can pin to a specific Fedora version (e.g. 44) once tested
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
@@ -15,31 +15,72 @@ modules:
   - type: files
     files:
       - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: / # copies files/system/* into your image's root folder /
 
   - type: dnf
     repos:
+      files:
+        - https://raw.githubusercontent.com/terrapkg/subatomic-repos/main/terra.repo
+        - vscode.repo # loaded from files/dnf/vscode.repo
       copr:
         - atim/starship
     install:
       packages:
+        # Noctalia / Umbriel desktop stack (via Terra / Fedora 44+)
+        - noctalia
+        - umbriel
+        - luciole
+        - noctalia-greeter
+        - greetd
+
+        # Wayland session, portals, audio, networking, and laptop essentials
+        - NetworkManager
+        - NetworkManager-wifi
+        - bluez
+        - pipewire
+        - pipewire-pulseaudio
+        - pipewire-alsa
+        - wireplumber
+        - xdg-desktop-portal
+        - xdg-desktop-portal-wlr
+        - xdg-desktop-portal-gtk
+        - polkit
+        - gnome-keyring
+        - gvfs
+        - gvfs-smb
+        - wl-clipboard
+        - grim
+        - slurp
+        - wlr-randr
+        - brightnessctl
+        - playerctl
+
+        # Terminal, shell, and CLI tools
+        - kitty # Swap for foot, ghostty, or ptyxis if preferred
+        - fish
         - micro
         - starship
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
+
+        # Native desktop apps
         - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - code
+
+  - type: systemd
+    system:
+      enabled:
+        - greetd.service
+        - NetworkManager.service
+        - bluetooth.service
 
   - type: default-flatpaks
     configurations:
       - notify: true # Send notification after install/uninstall is finished (true/false)
         scope: system
         # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
-          - org.gnome.Loupe
+        install:
+          - com.valvesoftware.Steam
+          - com.discordapp.Discord
+          - org.signal.Signal
       - scope: user # Also add Flathub user repo, but no user packages
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
