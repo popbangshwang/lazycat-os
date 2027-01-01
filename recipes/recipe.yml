@@ -65,6 +65,15 @@ modules:
         - firefox
         - code
 
+  - type: script
+    scripts:
+      - configure-umbriel.sh
+
+  - type: os-release
+    properties:
+      NAME: "lazycat-os"
+      PRETTY_NAME: "lazycat-os"
+
   - type: systemd
     system:
       enabled:
@@ -82,5 +91,7 @@ modules:
           - com.discordapp.Discord
           - org.signal.Signal
       - scope: user # Also add Flathub user repo, but no user packages
+
+  - type: initramfs # rebuild initramfs so Plymouth picks up the custom watermark logo
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
