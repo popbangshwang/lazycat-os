@@ -4,6 +4,10 @@ See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup i
 
 After setup, it is recommended you update this README to describe your custom image.
 
+## Documentation
+
+- [Shell & Prompt Setup (`kitty` + `fish` + `starship`)](docs/shell-and-prompt.md)
+
 ## Installation
 
 > [!WARNING]  

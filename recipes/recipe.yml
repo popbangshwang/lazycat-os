@@ -12,11 +12,6 @@ image-version: latest # You can pin to a specific Fedora version (e.g. 44) once 
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
-  - type: files
-    files:
-      - source: system
-        destination: / # copies files/system/* into your image's root folder /
-
   - type: dnf
     repos:
       files:
@@ -36,6 +31,7 @@ modules:
         # Wayland session, portals, audio, networking, and laptop essentials
         - NetworkManager
         - NetworkManager-wifi
+        - NetworkManager-tui
         - bluez
         - pipewire
         - pipewire-pulseaudio
@@ -44,30 +40,55 @@ modules:
         - xdg-desktop-portal
         - xdg-desktop-portal-wlr
         - xdg-desktop-portal-gtk
+        - xdg-utils
         - polkit
         - gnome-keyring
+        - gnome-keyring-pam
         - gvfs
         - gvfs-smb
+        - exfatprogs
+        - unzip
+        - 7zip
+        - tuned-ppd
+        - thermald
         - wl-clipboard
         - grim
         - slurp
         - wlr-randr
         - brightnessctl
         - playerctl
+        - dconf
+        - adw-gtk3-theme
+        - papirus-icon-theme
+        - adwaita-cursor-theme
+        - google-noto-color-emoji-fonts # renders emoji glyphs (e.g. Starship hostname prompt)
 
         # Terminal, shell, and CLI tools
         - kitty # Swap for foot, ghostty, or ptyxis if preferred
         - fish
         - micro
         - starship
+        - lsd
 
         # Native desktop apps
         - firefox
         - code
 
+  # Kept after dnf so config/logo edits don't invalidate the large dnf OCI layer
+  - type: files
+    files:
+      - source: system
+        destination: / # copies files/system/* into your image's root folder /
+
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - FiraCode # system-wide Nerd Font for Starship and lsd icons
+
   - type: script
     scripts:
       - configure-umbriel.sh
+      - configure-system.sh
 
   - type: os-release
     properties:
@@ -80,6 +101,8 @@ modules:
         - greetd.service
         - NetworkManager.service
         - bluetooth.service
+        - tuned.service
+        - thermald.service
 
   - type: default-flatpaks
     configurations:
@@ -87,6 +110,7 @@ modules:
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install:
+          - io.github.kolunmi.Bazaar
           - com.valvesoftware.Steam
           - com.discordapp.Discord
           - org.signal.Signal

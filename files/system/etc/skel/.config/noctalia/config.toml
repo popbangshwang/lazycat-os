@@ -1,0 +1,21 @@
+[theme]
+mode = "dark"
+source = "builtin"
+builtin = "Catppuccin"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = [
+    "umbriel",
+    "kitty",
+    "luciole",
+]
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+fill_color = "#111111"
+directory = "/usr/share/backgrounds/lazycat-os"
+
+[wallpaper.default]
+path = "/usr/share/backgrounds/lazycat-os/default.jpg"

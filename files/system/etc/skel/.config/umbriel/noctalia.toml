@@ -1,0 +1,7 @@
+# Initial subtle Catppuccin Mocha border palette.
+# When you enable Settings -> Templates -> Compositors -> Umbriel in Noctalia,
+# Noctalia will overwrite this file with your active theme colors automatically.
+[colors.border]
+focused = "#89B4FA80"
+unfocused = "#31324466"
+outer = "#1E1E2E00"
