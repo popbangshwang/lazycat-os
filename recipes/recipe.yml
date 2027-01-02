@@ -49,6 +49,7 @@ modules:
         - exfatprogs
         - unzip
         - 7zip
+        - stow
         - tuned-ppd
         - thermald
         - wl-clipboard
@@ -94,6 +95,9 @@ modules:
         # Native desktop apps
         - firefox
         - code
+
+        # Additional
+        - openssl3-libs # vscode - copilot
 
   # Kept after dnf so config/logo edits don't invalidate the large dnf OCI layer
   - type: files
